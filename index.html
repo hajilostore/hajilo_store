@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه حاجیلو | اتصالات و لوازم لوله‌کشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pipe-orange:#F0592C;
+    --pipe-orange-dark:#C7431A;
+    --steel-blue:#0E3A53;
+    --steel-blue-light:#155073;
+    --brass:#E8A33D;
+    --cream:#FBF3E7;
+    --ink:#1B1B1B;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+
+  /* ===== Repeating pipe-thread pattern used as a texture ===== */
+  .thread-pattern{
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 14px);
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background:var(--steel-blue);
+    color:var(--cream);
+    font-size:0.85rem;
+    padding:8px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .topbar a{opacity:0.9; transition:opacity .2s;}
+  .topbar a:hover{opacity:1; text-decoration:underline;}
+  .topbar .phones{display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* ===== Header ===== */
+  header{
+    background:var(--white);
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 14px rgba(14,58,83,0.08);
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:900;
+    font-size:1.5rem;
+    color:var(--steel-blue);
+  }
+  .logo-mark{
+    width:44px; height:44px;
+    background:var(--pipe-orange);
+    border-radius:12px 4px 12px 4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:1.4rem;
+    flex-shrink:0;
+  }
+  nav ul{display:flex; gap:28px; font-weight:600; color:var(--steel-blue);}
+  nav a{position:relative; padding:4px 0;}
+  nav a::after{
+    content:'';
+    position:absolute; right:0; bottom:-2px;
+    width:0; height:2px;
+    background:var(--pipe-orange);
+    transition:width .25s;
+  }
+  nav a:hover::after{width:100%;}
+  .header-cta{
+    background:var(--pipe-orange);
+    color:white;
+    padding:10px 22px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:0.92rem;
+    box-shadow:0 6px 16px rgba(240,89,44,0.35);
+    transition:transform .2s, box-shadow .2s;
+    white-space:nowrap;
+  }
+  .header-cta:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(240,89,44,0.45);}
+  .menu-toggle{display:none; font-size:1.6rem; color:var(--steel-blue); background:none; border:none; cursor:pointer;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:var(--steel-blue);
+    color:white;
+    padding:90px 5% 110px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(240,89,44,0.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(232,163,61,0.25), transparent 40%);
+  }
+  .hero-inner{
+    position:relative;
+    max-width:680px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:6px 16px;
+    border-radius:100px;
+    font-size:0.85rem;
+    font-weight:600;
+    margin-bottom:24px;
+    color:var(--brass);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5vw, 3.4rem);
+    font-weight:900;
+    line-height:1.35;
+    margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--pipe-orange); position:relative;}
+  .hero p{
+    font-size:1.1rem;
+    line-height:2;
+    color:rgba(255,255,255,0.85);
+    margin-bottom:34px;
+    max-width:560px;
+  }
+  .hero-btns{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--pipe-orange);
+    color:white;
+    padding:15px 32px;
+    border-radius:100px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 10px 24px rgba(240,89,44,0.4);
+    transition:transform .2s;
+  }
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-ghost{
+    border:2px solid rgba(255,255,255,0.35);
+    color:white;
+    padding:14px 30px;
+    border-radius:100px;
+    font-weight:700;
+    transition:background .2s, border-color .2s;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.1); border-color:white;}
+
+  .hero-stats{
+    position:relative;
+    display:flex;
+    gap:40px;
+    margin-top:56px;
+    flex-wrap:wrap;
+  }
+  .stat b{display:block; font-size:1.8rem; font-weight:900; color:var(--brass);}
+  .stat span{font-size:0.88rem; color:rgba(255,255,255,0.7);}
+
+  /* diagonal cut at hero bottom */
+  .hero-cut{
+    position:absolute; left:0; right:0; bottom:-1px;
+    height:70px;
+    background:var(--cream);
+    clip-path:polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  /* ===== Section shell ===== */
+  section{padding:90px 5%;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+  .section-tag{
+    color:var(--pipe-orange-dark);
+    font-weight:800;
+    letter-spacing:0.5px;
+    font-size:0.9rem;
+    margin-bottom:10px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+    color:var(--steel-blue);
+    font-weight:900;
+    line-height:1.5;
+  }
+  .section-head p{margin-top:14px; color:#5a5a5a; font-size:1.05rem; line-height:1.9;}
+
+  /* ===== Brands / catalogue ===== */
+  .brands{background:var(--white);}
+  .brand-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:24px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand-card{
+    background:var(--cream);
+    border-radius:20px;
+    padding:30px 26px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s, box-shadow .25s;
+    border:1px solid rgba(14,58,83,0.06);
+  }
+  .brand-card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(14,58,83,0.14);}
+  .brand-card .ring{
+    position:absolute; top:-30px; left:-30px;
+    width:110px; height:110px;
+    border-radius:50%;
+    background:var(--brand-color, var(--pipe-orange));
+    opacity:0.14;
+  }
+  .brand-icon{
+    width:56px; height:56px;
+    border-radius:14px;
+    background:var(--brand-color, var(--pipe-orange));
+    color:white;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900;
+    font-size:1.3rem;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .brand-card h3{color:var(--steel-blue); font-size:1.2rem; font-weight:800; margin-bottom:8px; position:relative;}
+  .brand-card p{color:#6b6b6b; font-size:0.92rem; line-height:1.8; position:relative;}
+  .brand-card .tag{
+    display:inline-block; margin-top:14px;
+    font-size:0.78rem; font-weight:700;
+    color:var(--brand-color, var(--pipe-orange-dark));
+    background:rgba(0,0,0,0.04);
+    padding:5px 12px; border-radius:100px;
+    position:relative;
+  }
+
+  /* ===== Why us ===== */
+  .why{background:var(--cream);}
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:30px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .why-card{text-align:center; padding:20px;}
+  .why-icon{
+    width:70px; height:70px;
+    margin:0 auto 20px;
+    border-radius:22px;
+    background:linear-gradient(135deg, var(--pipe-orange), var(--brass));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.7rem;
+    color:white;
+    box-shadow:0 12px 24px rgba(240,89,44,0.28);
+  }
+  .why-card h3{color:var(--steel-blue); font-weight:800; margin-bottom:10px; font-size:1.1rem;}
+  .why-card p{color:#666; font-size:0.92rem; line-height:1.85;}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--white);}
+  .gallery-strip{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    scroll-snap-type:x mandatory;
+  }
+  .gallery-strip::-webkit-scrollbar{height:8px;}
+  .gallery-strip::-webkit-scrollbar-thumb{background:var(--brass); border-radius:10px;}
+  .gallery-item{
+    flex:0 0 260px;
+    height:190px;
+    border-radius:18px;
+    scroll-snap-align:start;
+    display:flex; align-items:flex-end;
+    padding:18px;
+    color:white;
+    font-weight:800;
+    font-size:1.05rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .gallery-item::before{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent 60%);}
+  .gallery-item span{position:relative;}
+
+  /* ===== Price-list note / CTA band ===== */
+  .price-note{
+    background:var(--steel-blue);
+    color:white;
+    border-radius:28px;
+    max-width:1100px;
+    margin:0 auto;
+    padding:56px 6%;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .price-note::after{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 90% 10%, rgba(240,89,44,0.4), transparent 50%);
+  }
+  .price-note h2{
+    position:relative;
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:900;
+    margin-bottom:16px;
+  }
+  .price-note p{position:relative; color:rgba(255,255,255,0.82); font-size:1.05rem; margin-bottom:32px; line-height:1.9; max-width:600px; margin-inline:auto;}
+  .price-note .phone-buttons{position:relative; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .phone-pill{
+    display:flex; align-items:center; gap:10px;
+    background:white; color:var(--steel-blue);
+    padding:14px 26px; border-radius:100px;
+    font-weight:800; font-size:1.05rem;
+    direction:ltr;
+    transition:transform .2s;
+  }
+  .phone-pill:hover{transform:translateY(-3px);}
+  .phone-pill .dot{width:9px; height:9px; border-radius:50%; background:var(--pipe-orange);}
+
+  /* ===== Location ===== */
+  .location{background:var(--cream);}
+  .loc-wrap{
+    max-width:900px; margin:0 auto;
+    background:white;
+    border-radius:24px;
+    padding:44px 6%;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:30px;
+    align-items:center;
+    box-shadow:0 20px 50px rgba(14,58,83,0.1);
+  }
+  .loc-wrap h3{color:var(--steel-blue); font-weight:800; font-size:1.25rem; margin-bottom:12px;}
+  .loc-wrap p{color:#555; line-height:2; font-size:1rem;}
+  .loc-icon{
+    width:90px; height:90px;
+    border-radius:24px;
+    background:linear-gradient(135deg, var(--brass), var(--pipe-orange));
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.2rem;
+    color:white;
+    flex-shrink:0;
+  }
+  @media (max-width:640px){.loc-wrap{grid-template-columns:1fr; text-align:center;} .loc-icon{margin:0 auto;}}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.7);
+    padding:50px 5% 26px;
+  }
+  .footer-top{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px;
+    max-width:1120px; margin:0 auto 30px;
+  }
+  .footer-brand{display:flex; align-items:center; gap:12px; color:white; font-weight:800; font-size:1.2rem;}
+  .footer-links{display:flex; gap:30px; flex-wrap:wrap; font-size:0.92rem;}
+  .footer-links a:hover{color:var(--pipe-orange);}
+  .footer-bottom{
+    max-width:1120px; margin:0 auto;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:22px;
+    font-size:0.82rem;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    color:rgba(255,255,255,0.45);
+  }
+
+  /* ===== Floating telegram button ===== */
+  .float-tg{
+    position:fixed; bottom:26px; left:26px;
+    background:var(--pipe-orange);
+    color:white;
+    width:58px; height:58px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem;
+    box-shadow:0 10px 28px rgba(240,89,44,0.5);
+    z-index:200;
+    animation:float-bob 3s ease-in-out infinite;
+  }
+  @keyframes float-bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  /* ===== Responsive nav ===== */
+  @media (max-width:860px){
+    nav, .header-cta{display:none;}
+    .menu-toggle{display:block;}
+    nav.open{
+      display:flex; position:absolute; top:100%; right:0; left:0;
+      background:white; flex-direction:column; padding:20px 5%;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+    nav.open ul{flex-direction:column; gap:18px;}
+  }
+  @media (max-width:520px){
+    .hero{padding:70px 6% 100px;}
+    section{padding:64px 6%;}
+    .loc-wrap{padding:32px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="phones">
+    <a href="tel:02155691652">☎️ 021-55691652</a>
+    <a href="tel:09128948365">📞 0912-8948365</a>
+  </div>
+  <a href="https://t.me/hajilo_store" target="_blank">عضویت در کانال تلگرام فروشگاه ↗</a>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">🔧</div>
+    فروشگاه حاجیلو
+  </div>
+  <nav id="mainNav">
+    <ul>
+      <li><a href="#brands">برندها</a></li>
+      <li><a href="#why">چرا حاجیلو؟</a></li>
+      <li><a href="#gallery">نمونه کالا</a></li>
+      <li><a href="#location">آدرس</a></li>
+    </ul>
+  </nav>
+  <a class="header-cta" href="tel:09128948365">تماس برای قیمت</a>
+  <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">🔩 گلوبندک، خیابان خیام شمالی</span>
+    <h1>اتصالات و لوازم لوله‌کشی<br><span>با اصل‌ترین برندهای بازار</span></h1>
+    <p>فروشگاه حاجیلو، عرضه‌کننده اتصالات رهانه، آذر، آهارکو، تکسا و اتصالات خارجی با بهترین قیمت و مشاوره تخصصی برای پیمانکاران و مصرف‌کنندگان.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="tel:09128948365">📞 دریافت قیمت روز</a>
+      <a class="btn-ghost" href="https://t.me/hajilo_store" target="_blank">مشاهده کانال تلگرام</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>+۵</b><span>برند معتبر</span></div>
+      <div class="stat"><b>روزانه</b><span>بروزرسانی قیمت</span></div>
+      <div class="stat"><b>گلوبندک</b><span>قلب بازار تهران</span></div>
+    </div>
+  </div>
+  <div class="hero-cut"></div>
+</section>
+
+<section class="brands" id="brands">
+  <div class="section-head">
+    <span class="section-tag">کاتالوگ محصولات</span>
+    <h2>برندهایی که در فروشگاه حاجیلو موجود است</h2>
+    <p>برای اطلاع از قیمت و درصد تخفیف هر برند، کافیست با شماره‌های فروشگاه تماس بگیرید.</p>
+  </div>
+  <div class="brand-grid">
+    <div class="brand-card" style="--brand-color:#F0592C">
+      <div class="ring"></div>
+      <div class="brand-icon">ر</div>
+      <h3>اتصالات رهانه</h3>
+      <p>اتصالات پلیمری با کیفیت بالا، مناسب پروژه‌های ساختمانی و صنعتی.</p>
+      <span class="tag">تماس برای قیمت</span>
+    </div>
+    <div class="brand-card" style="--brand-color:#E8A33D">
+      <div class="ring"></div>
+      <div class="brand-icon">آ</div>
+      <h3>اتصالات آذر</h3>
+      <p>یکی از برندهای شناخته‌شده در بازار اتصالات آب و فاضلاب.</p>
+      <span class="tag">تماس برای قیمت</span>
+    </div>
+    <div class="brand-card" style="--brand-color:#155073">
+      <div class="ring"></div>
+      <div class="brand-icon">آ</div>
+      <h3>اتصالات آهارکو</h3>
+      <p>محصولات باکیفیت با استانداردهای روز صنعت لوله‌کشی.</p>
+      <span class="tag">تماس برای قیمت</span>
+    </div>
+    <div class="brand-card" style="--brand-color:#C7431A">
+      <div class="ring"></div>
+      <div class="brand-icon">ت</div>
+      <h3>اتصالات تکسا</h3>
+      <p>گزینه‌ای مقرون‌به‌صرفه با دوام مناسب برای پروژه‌های مختلف.</p>
+      <span class="tag">تماس برای قیمت</span>
+    </div>
+    <div class="brand-card" style="--brand-color:#0E3A53">
+      <div class="ring"></div>
+      <div class="brand-icon">خ</div>
+      <h3>اتصالات خارجی</h3>
+      <p>برندهای وارداتی منتخب برای پروژه‌هایی که کیفیت اولویت اصلی است.</p>
+      <span class="tag">تماس برای قیمت</span>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="section-head">
+    <span class="section-tag">چرا حاجیلو</span>
+    <h2>یک تماس تا بهترین قیمت بازار</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">💯</div>
+      <h3>اصالت کالا</h3>
+      <p>تمام محصولات مستقیم از برندهای معتبر تهیه می‌شود.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📉</div>
+      <h3>قیمت رقابتی</h3>
+      <p>بروزرسانی روزانه قیمت‌ها متناسب با نرخ بازار.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h3>تحویل سریع</h3>
+      <p>ارسال سفارش به سراسر شهر و امکان تحویل حضوری.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🗣️</div>
+      <h3>مشاوره تخصصی</h3>
+      <p>راهنمایی برای انتخاب اتصالات مناسب پروژه شما.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-head">
+    <span class="section-tag">نمونه محصولات</span>
+    <h2>گوشه‌ای از کاتالوگ فروشگاه</h2>
+    <p>برای دیدن لیست کامل قیمت‌ها و عکس محصولات، سری به کانال تلگرام فروشگاه بزنید.</p>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#F0592C,#C7431A);"><span>لیست قیمت رهانه</span></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#E8A33D,#B87A1F);"><span>لیست قیمت آذر</span></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#155073,#0E3A53);"><span>لیست قیمت آهارکو</span></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#C7431A,#8C2E10);"><span>لیست قیمت تکسا</span></div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#0E3A53,#155073);"><span>اتصالات خارجی</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="price-note">
+    <h2>برای اطلاع از قیمت و درصد تخفیف تماس بگیرید</h2>
+    <p>قیمت اتصالات به‌دلیل نوسانات بازار به‌صورت روزانه اعلام می‌شود. کارشناسان ما آماده پاسخگویی و مشاوره رایگان هستند.</p>
+    <div class="phone-buttons">
+      <a class="phone-pill" href="tel:09128948365"><span class="dot"></span> 0912 894 8365</a>
+      <a class="phone-pill" href="tel:09102616510"><span class="dot"></span> 0910 261 6510</a>
+      <a class="phone-pill" href="tel:02155691652"><span class="dot"></span> 021 5569 1652</a>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="loc-wrap">
+    <div>
+      <h3>📍 آدرس فروشگاه</h3>
+      <p>خیابان خیام شمالی، بعد از چهارراه گلوبندک، جنب بانک ملت — تهران</p>
+    </div>
+    <div class="loc-icon">🏬</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">🔧 فروشگاه حاجیلو</div>
+    <div class="footer-links">
+      <a href="#brands">برندها</a>
+      <a href="#why">چرا حاجیلو</a>
+      <a href="#location">آدرس</a>
+      <a href="https://t.me/hajilo_store" target="_blank">کانال تلگرام</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© فروشگاه حاجیلو — تمام حقوق محفوظ است</span>
+    <span>خیابان خیام شمالی، گلوبندک، تهران</span>
+  </div>
+</footer>
+
+<a class="float-tg" href="https://t.me/hajilo_store" target="_blank" aria-label="کانال تلگرام فروشگاه">✈️</a>
+
+</body>
+</html>
